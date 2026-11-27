@@ -275,11 +275,34 @@ button.ac:hover .go i{transform:translateX(4px)}
   .mc small{font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){.fc,.track{animation:none}.emo{display:none}}
+/* ---- FIX RESPONSIF HP ---- */
+html{overflow-x:clip}
+body{max-width:100vw;overflow-x:clip}
+
+/* akar masalah: kolom grid harus boleh menyusut */
+.ctl{grid-template-columns:minmax(0,1fr)}
+.ctl>*{min-width:0;max-width:100%}
+.gal,.scr{max-width:100%}
+
+/* semua kontainer grid lain dikunci supaya tidak melebar oleh isinya */
+.card,.stage,.tile,.layout>*{min-width:0;max-width:100%}
+.linkbox,.paper,.smc,.dnc{grid-template-columns:minmax(0,1fr)}
+.row,.pills{min-width:0}
+.lrow>*{min-width:0}
+canvas,img,video{max-width:100%}
+
+@media(max-width:600px){
+  .mtabs{margin:0 -2px}
+  .mtabs button{min-width:0;padding:11px 4px}
+  .seg.sm{max-width:100%}
+  .tvm canvas{max-height:260px}
+  #cap,#code,#roomLink{font-size:16px} /* cegah auto-zoom iOS */
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-
+a
 <!-- ============ LANDING ============ -->
 <div id="landing">
   <header class="nav">
@@ -290,7 +313,7 @@ button.ac:hover .go i{transform:translateX(4px)}
   <section class="lh">
     <div>
       <span class="eyebrow">Photobooth online</span>
-      <h1>Strip foto ala photobooth, <em>tanpa antre.</em></h1>
+      <h1>Strip foto ala photobooth, <em>tanpa ribet.</em></h1>
       <p>Pilih tema, atur timer, lalu foto. Strip siap diunduh dalam hitungan menit, dan fotomu tidak pernah keluar dari perangkat.</p>
       <div class="step"><b>1</b>Pilih mode</div>
       <div class="mode" id="seg">
